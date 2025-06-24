@@ -29,3 +29,5 @@ coverage
 
 *.tsbuildinfo
 .env
+ngrok
+ngrok-v3-stable-linux-amd64.zip

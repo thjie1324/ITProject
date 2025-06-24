@@ -5,9 +5,11 @@
 # ==================================
 import subprocess
 import os
+from pathlib import Path
 from fastapi import FastAPI, Depends, HTTPException, status, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
 from jose import JWTError, jwt
@@ -170,9 +172,6 @@ def receive_log_entry(log: schemas.LogEntryCreate, background_tasks: BackgroundT
 # ==================================
 # 6. 데이터 제공 API 엔드포인트 (프론트엔드용)
 # ==================================
-@app.get("/")
-def read_root():
-    return {"message": "백엔드 서버가 동작 중입니다."}
 
 @app.get("/api/metrics/cpu/latest", response_model=schemas.CPUMetric)
 def get_latest_cpu_metric(db: Session = Depends(get_db), current_user: schemas.User = Depends(get_current_user)):
@@ -304,9 +303,21 @@ def get_latest_alerts(limit: int = 5, db: Session = Depends(get_db), current_use
     return alerts
 
 # ==================================
-# 8. 설정 관리 API (새로운 섹션)
+# 7. 설정 관리 API (새로운 섹션)
 # ==================================
 # ▼▼▼ 이 두 함수를 파일의 맨 아래에 추가 ▼▼▼
+
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/", 
+    StaticFiles(
+        # BASE_DIR(backend)의 부모(server-monitor) 폴더 밑에 있는 frontend/dist를 찾아 연결
+        directory=BASE_DIR.parent / "frontend/dist", 
+        html=True
+    ), 
+    name="static"
+)
 
 @app.get("/api/settings/alert-email", response_model=schemas.Setting)
 def get_alert_email_setting(db: Session = Depends(get_db), current_user: schemas.User = Depends(get_current_user)):
@@ -336,3 +347,5 @@ def update_alert_email_setting(
     db.commit()
     db.refresh(db_setting)
     return db_setting
+
+
