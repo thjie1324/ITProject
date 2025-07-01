@@ -115,3 +115,23 @@ docker compose up --build (또는 바탕화면에서 ser-up 단축 명령어(먹
 3.  터미널에 `{"id":1,"username":"admin"}` 과 같은 성공 응답이 오면, 이제 웹 브라우저(`http://localhost:8080`)로 돌아가 방금 만든 아이디와 비밀번호로 로그인합니다.
 
 이제부터 모든 기능을 정상적으로 사용할 수 있습니다.
+
+### **기타 사항**
+
+## 개발 편의성 팁: 단축 명령어(Alias) 사용하기
+
+매번 긴 명령어를 입력하는 것이 번거롭다면, 셸의 `alias` 기능을 사용하여 이 프로젝트 전용 단축키를 만들 수 있습니다.
+
+1.  터미널에서 `nano ~/.bashrc` 명령어로 설정 파일을 엽니다.
+2.  파일 맨 아래에 아래 내용을 붙여넣습니다.
+
+    ```bash
+    # ITProject 별칭
+    # 아래 경로를 자신의 프로젝트 폴더 위치에 맞게 수정해주세요.
+    export ITPROJECT_DIR="$HOME/바탕화면/ITProject"
+
+    alias ser-up='cd $ITPROJECT_DIR && docker compose up --build'
+    alias ser-down='cd $ITPROJECT_DIR && docker compose down'
+    alias ser-logs='cd $ITPROJECT_DIR && docker compose logs -f'
+    ```
+3.  파일을 저장하고 닫은 뒤, 터미널에 `source ~/.bashrc`를 실행하면 바로 적용됩니다(안될경우 터미널 자체를 종료후 재실행). 이제 `ser-up` 명령어만으로 전체 시스템을 실행할 수 있습니다.
