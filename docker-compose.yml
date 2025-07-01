@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # 1. 데이터베이스 서비스 (MySQL)
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD} # .env 파일에서 값을 가져옴
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql # DB 데이터를 영구적으로 보존하기 위한 볼륨
+    ports:
+      - "3306:3306" # 외부에서 DB 접속이 필요할 경우 사용
+    networks:
+      - services_network
+
+  # 2. 백엔드 서비스 (FastAPI)
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_backend
+    restart: always
+    env_file:
+      - .env # .env 파일의 모든 변수를 이 컨테이너에 주입
+    depends_on:
+      - db # db 서비스가 시작된 후에 이 서비스를 시작
+    networks:
+      - services_network
+
+  # 3. 프론트엔드 서비스 (Nginx)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: nginx_frontend
+    restart: always
+    ports:
+      - "8080:80" # 내 컴퓨터의 8080 포트를 Nginx 컨테이너의 80번 포트와 연결
+    depends_on:
+      - backend # backend 서비스가 시작된 후에 이 서비스를 시작
+    networks:
+      - services_network
+
+# 서비스들이 사용할 공용 네트워크 정의
+networks:
+  services_network:
+    driver: bridge
+
+# 데이터베이스 데이터를 저장할 명명된 볼륨 정의
+volumes:
+  db_data:

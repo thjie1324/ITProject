@@ -1,6 +1,6 @@
 # backend/models.py
 
-from sqlalchemy import Column, Integer, String, Float, DateTime, BigInteger, Text, Boolean
+from sqlalchemy import Column, Integer, BigInteger, String, Float, DateTime, BigInteger, Text, Boolean
 from sqlalchemy.sql import func
 from .database import Base
 
@@ -10,6 +10,7 @@ class CPUMetric(Base):
     id = Column(Integer, primary_key=True, index=True)
     usage = Column(Float, nullable=False)
     timestamp = Column(DateTime(timezone=True), server_default=func.now())
+    is_anomaly = Column(Boolean, default=False, nullable=False)
 class MemoryMetric(Base):
     __tablename__ = "memory_metrics"
 
@@ -19,6 +20,7 @@ class MemoryMetric(Base):
     percent = Column(Float, nullable=False)     # 사용률 (%)
     used = Column(BigInteger, nullable=False)      # 사용 중인 메모리 (byte)
     timestamp = Column(DateTime(timezone=True), server_default=func.now())
+    is_anomaly = Column(Boolean, default=False, nullable=False)
 
 class User(Base):
     __tablename__ = "users"

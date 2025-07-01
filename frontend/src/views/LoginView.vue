@@ -16,7 +16,7 @@ const handleLogin = async () => {
     params.append('username', username.value);
     params.append('password', password.value);
 
-    const response = await apiClient.post('/token', params, {
+    const response = await apiClient.post('/api/token', params, {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     });
     

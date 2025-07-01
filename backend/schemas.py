@@ -32,6 +32,7 @@ class CPUMetric(BaseModel):
     id: int
     usage: float
     timestamp: datetime
+    is_anomaly: bool
 
     class Config:
         from_attributes = True
@@ -50,6 +51,7 @@ class MemoryMetric(BaseModel):
     percent: float
     used: int
     timestamp: datetime
+    is_anomaly: bool = False
 
     class Config:
         from_attributes = True

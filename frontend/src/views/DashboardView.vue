@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import UsageDoughnutChart from '../components/UsageDoughnutChart.vue';
-import MetricLineChart from '../components/MetricLineChart.vue';
+import MetricEChart from '../components/MetricEChart.vue';
 import apiClient from '../api';
 // import { logout } from '../store';  transfer function to App.vue
 // import router from '../router';
@@ -67,8 +67,6 @@ onUnmounted(() => {
 
 <template>
   <main>
-    <h1>실시간 서버 모니터링</h1>
-    
     <div v-if="error" class="error-box">{{ error }}</div>
 
     <div v-else class="metrics-container">
@@ -100,20 +98,18 @@ onUnmounted(() => {
     </div>
 
     <div class="charts-container">
-      <MetricLineChart 
-        title="CPU 사용량 추이 (최근 10분)"
-        api-endpoint="/api/metrics/cpu/history?minutes_ago=10"
-        metric-key="usage"
-        unit="%"
-        chart-color="#27ae60"
-      />
-      <MetricLineChart 
-        title="메모리 사용량 추이 (최근 10분)"
-        api-endpoint="/api/metrics/memory/history?minutes_ago=10"
-        metric-key="percent"
-        unit="%"
-        chart-color="#2980b9"
-      />
+       <MetricEChart 
+         title="CPU 사용량 추이 (최근 10분)"
+         api-endpoint="/api/metrics/cpu/history?minutes_ago=10"
+         metric-key="usage"
+         unit="%"
+       />
+       <MetricEChart 
+         title="메모리 사용량 추이 (최근 10분)"
+         api-endpoint="/api/metrics/memory/history?minutes_ago=10"
+         metric-key="percent"
+         unit="%"
+       />
     </div>
 
     <p class="timestamp">
@@ -161,10 +157,14 @@ h1 {
 }
 
 .metric-card {
-  background: white;
+  /* background: white; */
+  background: rgba(255, 255, 255, 0.25); 
+  backdrop-filter: blur(10px); 
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
   padding: 2rem;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
   min-width: 250px;
 }
 
